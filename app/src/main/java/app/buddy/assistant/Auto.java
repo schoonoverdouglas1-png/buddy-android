@@ -321,7 +321,7 @@ final class Auto {
 
     private static PendingIntent alarm(Context c, String chat) {
         // its own address: a chat's schedule and its waiting are two alarms, told apart by their data
-        Intent i = new Intent(c, Schedules.class).setAction(Schedules.ACTION_FIRE).setData(Uri.parse("buddy-auto:" + chat))
+        Intent i = new Intent(c, Schedules.class).setAction(Schedules.ACTION_FIRE).setData(Uri.parse(HouseIds.SCHEDULE_SCHEME + chat))
                 .putExtra("id", chat).putExtra("auto", true);
         return PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }

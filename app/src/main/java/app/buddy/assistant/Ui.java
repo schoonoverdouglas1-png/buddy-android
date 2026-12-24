@@ -557,7 +557,7 @@ final class Ui {
 
     /** Title + subtitle with a switch on the right. */
     /** Accessibility extra that marks a view (and everything inside it) as off-limits to agents. */
-    static final String PROTECTED = "app.buddy.protected";
+    static final String PROTECTED = HouseIds.EXTRA_PROTECTED;
 
     /**
      * Agents may never tap or type in this view, even when "Let agents tap Buddy's screens" is on (see Guard).

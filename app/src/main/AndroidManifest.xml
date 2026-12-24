@@ -263,7 +263,7 @@
 
         <provider
             android:name=".FilesProvider"
-            android:authorities="app.buddy.assistant.files"
+            android:authorities="${filesAuthority}"
             android:exported="false"
             android:grantUriPermissions="true" />
 

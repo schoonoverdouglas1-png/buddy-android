@@ -19,8 +19,8 @@ import org.json.JSONObject;
  * which agents can't press.
  */
 public final class ShortcutActivity extends Activity {
-    static final String TALK = "app.buddy.assistant.shortcut.TALK", NEW_CHAT = "app.buddy.assistant.shortcut.NEW_CHAT",
-            BUBBLE = "app.buddy.assistant.shortcut.BUBBLE", ROUTINE = "app.buddy.assistant.shortcut.ROUTINE";
+    static final String TALK = HouseIds.ACTION_SHORTCUT_TALK, NEW_CHAT = HouseIds.ACTION_SHORTCUT_NEW_CHAT,
+            BUBBLE = HouseIds.ACTION_SHORTCUT_BUBBLE, ROUTINE = HouseIds.ACTION_SHORTCUT_ROUTINE;
 
     @Override
     protected void onCreate(Bundle state) {

@@ -47,6 +47,35 @@ android {
         create("fdroid") { dimension = "store" }
     }
 
+    // house: which house identity this build carries (applied Dec 24, 2026, on branch
+    // house-parallel-wiring, from the prepared parallel-wiring set of the same day).
+    //   ember: Ember Purple Rat exactly as shipped in 0.2-alpha
+    //          (package ai.muse.douglas.emberpurplerat).
+    //   sbs:   the side-by-side variant of Dec 21, 2026
+    //          (package ai.muse.douglas.emberpurplerat.sbs), which installs
+    //          beside both the ember build and original Buddy Chat because
+    //          every shared identifier carries its own prefix (HouseIds).
+    // One invocation builds the identities side by side:
+    //   ./gradlew :app:assembleEmberGithubRelease :app:assembleSbsGithubRelease
+    // Combined with the "store" dimension, the variant matrix becomes:
+    // emberGithub, emberFdroid, sbsGithub, sbsFdroid.
+    flavorDimensions += "house"
+    productFlavors {
+        create("ember") {
+            dimension = "house"
+            // The FilesProvider authority for this identity. MUST match
+            // HouseIds.FILES_AUTHORITY in the ember source set.
+            manifestPlaceholders["filesAuthority"] = "app.buddy.assistant.files"
+        }
+        create("sbs") {
+            dimension = "house"
+            applicationIdSuffix = ".sbs"
+            // MUST match HouseIds.FILES_AUTHORITY in the sbs source set.
+            manifestPlaceholders["filesAuthority"] =
+                "ai.muse.douglas.emberpurplerat.sbs.files"
+        }
+    }
+
     // No Google-only dependency blob and no git details in the APK: F-Droid requires the first, and both keep the
     // fdroid APK the same whoever builds it (F-Droid's reproducible build compares its APK with the one on GitHub).
     dependenciesInfo {

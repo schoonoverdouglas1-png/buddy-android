@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Applied Dec 24, 2026, on branch house-parallel-wiring: app/src/sbs/res/xml/shortcuts.xml.
+     Flavor resource overlay replacing main's shortcuts for the sbs variant:
+     same three shortcuts, but the intents carry the SBS action strings and
+     target the SBS package — the Dec 21, 2026 rename set, as configuration.
+     targetClass stays app.buddy.assistant.ShortcutActivity: the Java package
+     does not change between identities (the Dec 21 build notes record this
+     as found-and-left-unchanged). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="talk"
+        android:icon="@drawable/sc_talk"
+        android:shortcutShortLabel="@string/shortcut_talk"
+        android:shortcutLongLabel="@string/shortcut_talk_long">
+        <intent
+            android:action="ai.muse.douglas.emberpurplerat.sbs.shortcut.TALK"
+            android:targetPackage="ai.muse.douglas.emberpurplerat.sbs"
+            android:targetClass="app.buddy.assistant.ShortcutActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_chat"
+        android:icon="@drawable/sc_new_chat"
+        android:shortcutShortLabel="@string/main_new_chat"
+        android:shortcutLongLabel="@string/main_new_chat">
+        <intent
+            android:action="ai.muse.douglas.emberpurplerat.sbs.shortcut.NEW_CHAT"
+            android:targetPackage="ai.muse.douglas.emberpurplerat.sbs"
+            android:targetClass="app.buddy.assistant.ShortcutActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="bubble"
+        android:icon="@drawable/sc_bubble"
+        android:shortcutShortLabel="@string/shortcut_bubble"
+        android:shortcutLongLabel="@string/shortcut_bubble_long">
+        <intent
+            android:action="ai.muse.douglas.emberpurplerat.sbs.shortcut.BUBBLE"
+            android:targetPackage="ai.muse.douglas.emberpurplerat.sbs"
+            android:targetClass="app.buddy.assistant.ShortcutActivity" />
+    </shortcut>
+</shortcuts>

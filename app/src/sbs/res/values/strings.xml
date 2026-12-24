@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Applied Dec 24, 2026, on branch house-parallel-wiring: app/src/sbs/res/values/strings.xml.
+     Flavor resource overlay: for the sbs variant this replaces main's
+     app_name, exactly the label the Dec 21, 2026 SBS build shipped with.
+     Every other string falls through to main. -->
+<resources>
+    <string name="app_name">Ember Purple Rat SBS</string>
+</resources>
