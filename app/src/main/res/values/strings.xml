@@ -1866,6 +1866,7 @@
     <string name="guard_why_suggested">Suggested</string>
     <!-- The mode comes from the first setup, where the user chose that the agent asks first. -->
     <string name="guard_why_setup">Your setup choice: ask first</string>
+    <string name="guard_why_smart">Suggested: a reviewer checks each action</string>
 
     <!-- Approval card, shown before the agent taps a risky button: the user approves or denies it. -->
     <!-- %1$s = the button's label, e.g. Send. -->

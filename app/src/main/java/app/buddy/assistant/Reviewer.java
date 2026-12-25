@@ -103,8 +103,10 @@ final class Reviewer {
             JSONObject j = new JSONObject(out.substring(a, b + 1));
             String d = j.optString("decision");
             if (!d.equals("allow") && !d.equals("ask") && !d.equals("block")) d = "ask";
+            AuditLog.record(c, "reviewer", "smart_reviewer", d);
             return new Decision(d, j.optString("reason"), name);
         } catch (Exception e) {
+            AuditLog.record(c, "reviewer", "smart_reviewer", "ask");
             return new Decision("ask", c.getString(R.string.reviewer_failed, e.getMessage()), name); // the reason is shown on the card
         }
     }

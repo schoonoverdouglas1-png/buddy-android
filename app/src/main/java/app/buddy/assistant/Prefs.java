@@ -1102,7 +1102,7 @@ final class Prefs {
 
     /** The model the reviewer uses on a harness (claude or codex); "" for the quick default (Haiku, or a small Codex model). */
     static String reviewerModel(Context c, String harness) {
-        return sp(c).getString("reviewer_model_" + harness, "");
+        return sp(c).getString("reviewer_model_" + harness, Models.MUSE_DEFAULT);
     }
 
     static void setReviewerModel(Context c, String harness, String model) {

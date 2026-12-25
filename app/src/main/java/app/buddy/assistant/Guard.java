@@ -294,9 +294,11 @@ final class Guard {
             }
         } catch (Exception ignored) {
         }
-        // the rest follow the first-setup choice: work on its own, or ask first
-        return Prefs.autonomousDefault(c) ? new String[]{"trust", c.getString(R.string.guard_why_suggested)}
-                : new String[]{"hard", c.getString(R.string.guard_why_setup)};
+        // CB-008: the house family (ai.muse.douglas.* and the Buddy app itself) defaults to Trust;
+        // everything else defaults to Smart (the hard categories above stay Hard)
+        boolean house = pkg.startsWith("ai.muse.douglas.");
+        return house ? new String[]{"trust", c.getString(R.string.guard_why_suggested)}
+                : new String[]{"smart", c.getString(R.string.guard_why_smart)};
     }
 
     private Guard() {
