@@ -65,7 +65,7 @@ android {
             dimension = "house"
             // The FilesProvider authority for this identity. MUST match
             // HouseIds.FILES_AUTHORITY in the ember source set.
-            manifestPlaceholders["filesAuthority"] = "app.buddy.assistant.files"
+            manifestPlaceholders["filesAuthority"] = "ai.muse.douglas.emberpurplerat.files"
         }
         create("sbs") {
             dimension = "house"

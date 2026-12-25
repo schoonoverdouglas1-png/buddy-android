@@ -80,6 +80,22 @@ public class AppPermissionsActivity extends Screen {
         else renderApps();
     }
 
+    /** Asks the system for a role (assistant / notes); the system's own confirm decides. */
+    private void requestSystemRole(String role) {
+        try {
+            android.app.role.RoleManager rm = getSystemService(android.app.role.RoleManager.class);
+            if (rm == null || !rm.isRoleAvailable(role)) {
+                Toast.makeText(this, R.string.role_unavailable, Toast.LENGTH_LONG).show();
+            } else if (rm.isRoleHeld(role)) {
+                Toast.makeText(this, R.string.role_held, Toast.LENGTH_LONG).show();
+            } else {
+                startActivityForResult(rm.createRequestRoleIntent(role), 4201);
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.role_unavailable, Toast.LENGTH_LONG).show();
+        }
+    }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -121,6 +137,38 @@ public class AppPermissionsActivity extends Screen {
             });
             grow.addView(gb);
             body.addView(grow, gap(4));
+        }
+
+        // Roles and seats: the asks (accessibility screen, assistant role, notes role). System
+        // screens and role confirms stay Douglas's taps; this only opens them.
+        body.addView(label(getString(R.string.perm_roles_title)), gap(18));
+        body.addView(text(this, getString(R.string.perm_roles_intro), 12, MUTED), gap(6));
+        LinearLayout a11yRow = row(this);
+        a11yRow.setGravity(Gravity.CENTER_VERTICAL);
+        a11yRow.setPaddingRelative(0, dp(this, 10), 0, dp(this, 10));
+        a11yRow.addView(title(this, getString(R.string.role_a11y_open), 15), weight1());
+        Button a11yBtn = button(this, getString(R.string.perm_grant), false);
+        a11yBtn.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
+            } catch (Exception e) {
+                Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+        a11yRow.addView(a11yBtn);
+        body.addView(a11yRow, gap(4));
+        for (String role : new String[]{android.app.role.RoleManager.ROLE_ASSISTANT,
+                android.app.role.RoleManager.ROLE_NOTES}) {
+            LinearLayout roleRow = row(this);
+            roleRow.setGravity(Gravity.CENTER_VERTICAL);
+            roleRow.setPaddingRelative(0, dp(this, 10), 0, dp(this, 10));
+            boolean isNotes = android.app.role.RoleManager.ROLE_NOTES.equals(role);
+            roleRow.addView(title(this, getString(isNotes ? R.string.role_notes_request
+                    : R.string.role_assistant_request), 15), weight1());
+            Button roleBtn = button(this, getString(R.string.perm_grant), false);
+            roleBtn.setOnClickListener(v -> requestSystemRole(role));
+            roleRow.addView(roleBtn);
+            body.addView(roleRow, gap(4));
         }
 
         body.addView(label(getString(R.string.perms_smart_reviewer)), gap(18));

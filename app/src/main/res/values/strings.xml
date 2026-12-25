@@ -1789,6 +1789,23 @@
     <string name="perm_revoke">Revoke</string>
     <string name="perm_granted">Granted</string>
     <string name="perm_not_granted">Not granted</string>
+    <string name="perm_group_superuser">Superuser commands</string>
+    <string name="perm_group_superuser_desc">Let another house seat use the Superuser door group: the house Superuser app, its seats and its signature-gated broker status.</string>
+    <string name="perm_group_shizuku">Shizuku commands</string>
+    <string name="perm_group_shizuku_desc">Let another house seat use the Shizuku door group, through the Superuser seats.</string>
+    <string name="perm_group_termux">Termux commands</string>
+    <string name="perm_group_termux_desc">Let another house seat use the Termux door group.</string>
+    <string name="perm_group_tailscale">Tailscale commands</string>
+    <string name="perm_group_tailscale_desc">Let another house seat use the Tailscale door group.</string>
+    <string name="perm_group_total_commander">Total Commander commands</string>
+    <string name="perm_group_total_commander_desc">Let another house seat use the Total Commander door group.</string>
+    <string name="perm_roles_title">Roles and seats</string>
+    <string name="perm_roles_intro">Asks for the system seats this fork deliberately keeps: its accessibility service, the assistant role, and the notes role. Each ask opens the system screen; nothing is taken without the system\'s own confirm.</string>
+    <string name="role_a11y_open">Open accessibility settings</string>
+    <string name="role_assistant_request">Ask for assistant role</string>
+    <string name="role_notes_request">Ask for notes role</string>
+    <string name="role_unavailable">Not available on this phone</string>
+    <string name="role_held">Already held</string>
     <string name="perms_smart_reviewer">Smart reviewer</string>
     <!-- Reviewer choice in a segmented control, next to “Claude Code” and “Codex”: the same agent as the chat. Keep it short. -->
     <string name="perms_reviewer_same">Same as chat</string>

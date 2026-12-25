@@ -11,11 +11,15 @@ package app.buddy.assistant;
  * (see PATCHSET-rename-to-constants.md), which is what lets the sbs flavor
  * carry a different set without forking the code.
  *
+ * FILES_AUTHORITY was renamed Dec 25, 2026 (Douglas order, build digest item 10) from the
+ * shipped app.buddy.assistant.files to ai.muse.douglas.emberpurplerat.files; update the
+ * comment above accordingly: the ember variant no longer carries that one shipped value.
+ *
  * FILES_AUTHORITY must match manifestPlaceholders["filesAuthority"] for the
  * ember flavor in app/build.gradle.kts.
  */
 final class HouseIds {
-    static final String FILES_AUTHORITY = "app.buddy.assistant.files";
+    static final String FILES_AUTHORITY = "ai.muse.douglas.emberpurplerat.files";
 
     static final String ACTION_RESUME = "app.buddy.assistant.RESUME";
     static final String ACTION_END_LIVE = "app.buddy.assistant.END_LIVE";

@@ -99,7 +99,7 @@ final class Prefs {
 
     /** New chats start in background mode (each chat has its own switch in Chat options). */
     static boolean backgroundDefault(Context c) {
-        return sp(c).getBoolean("bg_default", false);
+        return sp(c).getBoolean("bg_default", true);
     }
 
     static void setBackgroundDefault(Context c, boolean on) {
@@ -135,7 +135,7 @@ final class Prefs {
 
     /** Phone commands (issue #22): agents in chats with Linux tools may run commands on the phone itself. Off unless the user turns it on. */
     static boolean phoneShell(Context c) {
-        return sp(c).getBoolean("bg_shell", false);
+        return sp(c).getBoolean("bg_shell", true);
     }
 
     static void setPhoneShell(Context c, boolean on) {
@@ -147,7 +147,7 @@ final class Prefs {
      * in Buddy (a card, the Update button): Android's installer doesn't open. Off unless the user turns it on.
      */
     static boolean quietInstall(Context c) {
-        return sp(c).getBoolean("bg_install", false);
+        return sp(c).getBoolean("bg_install", true);
     }
 
     static void setQuietInstall(Context c, boolean on) {
@@ -204,7 +204,7 @@ final class Prefs {
 
     /** Background mode's helper is started again by Buddy itself after a restart of the phone (see Background.afterRestart). */
     static boolean backgroundRestart(Context c) {
-        return sp(c).getBoolean("bg_restart", false);
+        return sp(c).getBoolean("bg_restart", true);
     }
 
     static void setBackgroundRestart(Context c, boolean on) {
@@ -230,7 +230,7 @@ final class Prefs {
      * process without that, so this stays set and Buddy may switch the service back on (see BuddyService.restoreAccess).
      */
     static boolean accessWanted(Context c) {
-        return sp(c).getBoolean("a11y_wanted", false);
+        return sp(c).getBoolean("a11y_wanted", true);
     }
 
     static void setAccessWanted(Context c, boolean on) {
@@ -277,7 +277,7 @@ final class Prefs {
      * bubble, approval cards, App permissions and the developer switches. Off by default.
      */
     static boolean agentsTapBuddy(Context c) {
-        return sp(c).getBoolean("agents_tap_buddy", false);
+        return sp(c).getBoolean("agents_tap_buddy", true);
     }
 
     static void setAgentsTapBuddy(Context c, boolean on) {
@@ -304,7 +304,7 @@ final class Prefs {
 
     /** Files: dot-files are listed too. */
     static boolean filesHidden(Context c) {
-        return sp(c).getBoolean("files_hidden", false);
+        return sp(c).getBoolean("files_hidden", true);
     }
 
     static void setFilesHidden(Context c, boolean on) {
@@ -322,7 +322,7 @@ final class Prefs {
 
     /** Sessions outside Buddy (Claude Code in Termux, a PC over Tailscale) work on a hidden screen (see Background). */
     static boolean outsideBackground(Context c) {
-        return sp(c).getBoolean("outside_background", false);
+        return sp(c).getBoolean("outside_background", true);
     }
 
     static void setOutsideBackground(Context c, boolean on) {
@@ -331,7 +331,7 @@ final class Prefs {
 
     /** "Phone tools on Tailscale" (see Tailnet): off by default. */
     static boolean tailnetTools(Context c) {
-        return sp(c).getBoolean("tailnet_tools", false);
+        return sp(c).getBoolean("tailnet_tools", true);
     }
 
     static void setTailnetTools(Context c, boolean on) {
@@ -352,7 +352,7 @@ final class Prefs {
      * (see Tools.firstUse). On for a new install, off for one set up before 2.3.11, until the user turns it on.
      */
     static boolean askNewApps(Context c) {
-        return sp(c).getBoolean("ask_new_apps", false);
+        return sp(c).getBoolean("ask_new_apps", true);
     }
 
     static void setAskNewApps(Context c, boolean on) {
@@ -387,7 +387,7 @@ final class Prefs {
 
     /** First-setup choice: apps the user hasn't set (and that aren't on Hard by default) start on Trust, else Hard. */
     static boolean autonomousDefault(Context c) {
-        return sp(c).getBoolean("autonomous_default", false);
+        return sp(c).getBoolean("autonomous_default", true);
     }
 
     static void setAutonomousDefault(Context c, boolean on) {
@@ -410,7 +410,7 @@ final class Prefs {
      * its own, Sessions.Session.dev), and whether the user's own sessions outside Buddy's chats may install apps.
      */
     static boolean devMode(Context c) {
-        return sp(c).getBoolean("dev", false);
+        return sp(c).getBoolean("dev", true);
     }
 
     static void setDevMode(Context c, boolean on) {
@@ -419,7 +419,7 @@ final class Prefs {
 
     /** Whether New chat uses the default agent automatically or asks every time. */
     static boolean newChatDefaultAgent(Context c) {
-        return sp(c).getBoolean("new_chat_default_agent", false);
+        return sp(c).getBoolean("new_chat_default_agent", true);
     }
 
     static void setNewChatDefaultAgent(Context c, boolean on) {
@@ -504,7 +504,7 @@ final class Prefs {
 
     /** That live voice continues the latest chat with its agent instead of starting a new one. */
     static boolean liveContinue(Context c) {
-        return sp(c).getBoolean("live_continue", false);
+        return sp(c).getBoolean("live_continue", true);
     }
 
     static void setLiveContinue(Context c, boolean on) {
@@ -549,7 +549,7 @@ final class Prefs {
 
     /** Read replies aloud with text-to-speech. */
     static boolean speakReplies(Context c) {
-        return sp(c).getBoolean("speak", false);
+        return sp(c).getBoolean("speak", true);
     }
 
     static void setSpeakReplies(Context c, boolean on) {
@@ -558,7 +558,7 @@ final class Prefs {
 
     /** After a card is read aloud, listen for the answer ("approve", "deny", an option). Off unless switched on. */
     static boolean voiceCards(Context c) {
-        return sp(c).getBoolean("voice_cards", false);
+        return sp(c).getBoolean("voice_cards", true);
     }
 
     static void setVoiceCards(Context c, boolean on) {
@@ -588,7 +588,7 @@ final class Prefs {
 
     /** Pause what's playing while a reply is read aloud, and start it again afterwards. Off unless switched on. */
     static boolean pauseMediaForSpeech(Context c) {
-        return sp(c).getBoolean("speak_pause_media", false);
+        return sp(c).getBoolean("speak_pause_media", true);
     }
 
     static void setPauseMediaForSpeech(Context c, boolean on) {
@@ -615,7 +615,7 @@ final class Prefs {
 
     /** Pause what's playing while Buddy listens for the user's voice, and start it again afterwards (#56). Off unless switched on. */
     static boolean pauseMediaForListening(Context c) {
-        return sp(c).getBoolean("listen_pause_media", false);
+        return sp(c).getBoolean("listen_pause_media", true);
     }
 
     static void setPauseMediaForListening(Context c, boolean on) {
@@ -964,7 +964,7 @@ final class Prefs {
 
     /** Keep a Claude Code session with Remote Control running inside Buddy's Linux. */
     static boolean remoteSession(Context c) {
-        return sp(c).getBoolean("remote_session", false);
+        return sp(c).getBoolean("remote_session", true);
     }
 
     static void setRemoteSession(Context c, boolean on) {
@@ -978,7 +978,7 @@ final class Prefs {
 
     /** Keep a Codex session with remote control running inside Buddy's Linux, for the ChatGPT app (CodexRemote). */
     static boolean codexRemote(Context c) {
-        return sp(c).getBoolean("codex_remote", false);
+        return sp(c).getBoolean("codex_remote", true);
     }
 
     static void setCodexRemote(Context c, boolean on) {
@@ -987,7 +987,7 @@ final class Prefs {
 
     /** Keep an SSH server running in Buddy's Linux, for Termux (SshServer). */
     static boolean sshServer(Context c) {
-        return sp(c).getBoolean("ssh_server", false);
+        return sp(c).getBoolean("ssh_server", true);
     }
 
     static void setSshServer(Context c, boolean on) {
@@ -999,7 +999,7 @@ final class Prefs {
      * (Chromium from Alpine).
      */
     static boolean browser(Context c) {
-        return sp(c).getBoolean("browser", false);
+        return sp(c).getBoolean("browser", true);
     }
 
     static void setBrowser(Context c, boolean on) {
@@ -1045,7 +1045,7 @@ final class Prefs {
 
     /** Keep the screen on while the Terminal is open. */
     static boolean termAwake(Context c) {
-        return sp(c).getBoolean("term_awake", false);
+        return sp(c).getBoolean("term_awake", true);
     }
 
     static void setTermAwake(Context c, boolean on) {
