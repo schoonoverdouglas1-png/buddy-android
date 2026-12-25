@@ -106,11 +106,37 @@ public class CommandGroupsProvider extends ContentProvider {
                 break;
             case "termux":
                 seat(out, "seat", "com.termux");
-                out.putBoolean("run_command_granted",
+                boolean runGranted =
                         getContext().checkSelfPermission("com.termux.permission.RUN_COMMAND")
-                                == PackageManager.PERMISSION_GRANTED);
-                out.putString("termux_surface",
-                        "status from this door; RUN_COMMAND execution surface incomplete (named in the build report)");
+                                == PackageManager.PERMISSION_GRANTED;
+                out.putBoolean("run_command_granted", runGranted);
+                String command = extras != null ? extras.getString("command") : null;
+                if (command != null && !command.isEmpty()) {
+                    if (!runGranted) {
+                        out.putBoolean("executed", false);
+                        out.putString("execute_error", "RUN_COMMAND not granted to this app");
+                    } else {
+                        try {
+                            Intent run = new Intent("com.termux.RUN_COMMAND");
+                            run.setClassName("com.termux", "com.termux.app.RunCommandService");
+                            run.putExtra("com.termux.RUN_COMMAND.path",
+                                    "/data/data/com.termux/files/usr/bin/bash");
+                            run.putExtra("com.termux.RUN_COMMAND.arguments",
+                                    new String[]{"-c", command});
+                            run.putExtra("com.termux.RUN_COMMAND.workdir",
+                                    "/data/data/com.termux/files/home");
+                            run.putExtra("com.termux.RUN_COMMAND.background", true);
+                            getContext().startService(run);
+                            out.putBoolean("executed", true);
+                        } catch (Exception e) {
+                            out.putBoolean("executed", false);
+                            out.putString("execute_error", String.valueOf(e.getMessage()));
+                        }
+                    }
+                } else {
+                    out.putString("termux_surface",
+                            "status; pass extras command=<shell command> to execute via Termux RUN_COMMAND (background) when RUN_COMMAND is granted");
+                }
                 break;
             case "tailscale":
                 seat(out, "seat", "com.tailscale.ipn");
