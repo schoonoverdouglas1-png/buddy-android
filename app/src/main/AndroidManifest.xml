@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Command groups (next build): doors other house seats may be granted one at a time in
+         Settings -> App permissions, enforced by CommandGroupsProvider. Named under this
+         variant's applicationId so ember and sbs keep separate prefixed sets. -->
+    <permission
+        android:name="${applicationId}.permission.ADB_COMMANDS"
+        android:label="@string/perm_group_adb"
+        android:description="@string/perm_group_adb_desc"
+        android:protectionLevel="dangerous" />
+    <permission
+        android:name="${applicationId}.permission.BUDDY_CHAT_COMMANDS"
+        android:label="@string/perm_group_buddy_chat"
+        android:description="@string/perm_group_buddy_chat_desc"
+        android:protectionLevel="dangerous" />
+    <permission
+        android:name="${applicationId}.permission.BUDDY_CODE_COMMANDS"
+        android:label="@string/perm_group_buddy_code"
+        android:description="@string/perm_group_buddy_code_desc"
+        android:protectionLevel="dangerous" />
+    <permission
+        android:name="${applicationId}.permission.MUSE_COMMANDS"
+        android:label="@string/perm_group_muse"
+        android:description="@string/perm_group_muse_desc"
+        android:protectionLevel="dangerous" />
+    <uses-permission android:name="${applicationId}.permission.ADB_COMMANDS" />
+    <uses-permission android:name="${applicationId}.permission.BUDDY_CHAT_COMMANDS" />
+    <uses-permission android:name="${applicationId}.permission.BUDDY_CODE_COMMANDS" />
+    <uses-permission android:name="${applicationId}.permission.MUSE_COMMANDS" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Background mode only: never asked of the user; Buddy's own adb grants it when they pair it with Wireless
          debugging, so Buddy can switch Wireless debugging on again after a restart of the phone. -->
@@ -266,6 +294,14 @@
             android:authorities="${filesAuthority}"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <!-- Command-group door for the other house seats; each call enforces its group's
+             permission on the caller (see CommandPermissions / CommandGroupsProvider). -->
+        <provider
+            android:name=".CommandGroupsProvider"
+            android:authorities="${applicationId}.commandgroups"
+            android:exported="true"
+            android:grantUriPermissions="false" />
 
         <receiver
             android:name=".HiddenNotice"

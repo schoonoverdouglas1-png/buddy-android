@@ -80,11 +80,48 @@ public class AppPermissionsActivity extends Screen {
         else renderApps();
     }
 
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (!rulesPage) renderApps();
+    }
+
     // ------------------------------------------------------------------ apps
 
     private void renderApps() {
         body.removeAllViews();
         body.addView(text(this, getString(R.string.perms_modes_intro), 13, MUTED), full());
+
+        // Command groups: doors for the other house seats, granted one group at a time (see CommandPermissions).
+        body.addView(label(getString(R.string.perm_groups_title)), gap(18));
+        body.addView(text(this, getString(R.string.perm_groups_intro), 12, MUTED), gap(6));
+        for (int gi = 0; gi < CommandPermissions.KEYS.length; gi++) {
+            final String suffix = CommandPermissions.SUFFIXES[gi];
+            final String perm = CommandPermissions.permission(this, suffix);
+            final boolean granted = CommandPermissions.granted(this, suffix);
+            LinearLayout grow = row(this);
+            grow.setGravity(Gravity.CENTER_VERTICAL);
+            grow.setPaddingRelative(0, dp(this, 10), 0, dp(this, 10));
+            grow.addView(title(this, getString(CommandPermissions.LABELS[gi]), 15), weight1());
+            grow.addView(text(this, getString(granted ? R.string.perm_granted : R.string.perm_not_granted), 12, MUTED));
+            Button gb = button(this, getString(granted ? R.string.perm_revoke : R.string.perm_grant), false);
+            gb.setOnClickListener(v -> {
+                if (CommandPermissions.granted(this, suffix)) {
+                    // Android gives apps no revoke for their own runtime permission: the
+                    // user turns the group off in this app's system permission screen.
+                    try {
+                        startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:" + getPackageName())));
+                    } catch (Exception e) {
+                        Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                } else {
+                    requestPermissions(new String[]{perm}, 4100);
+                }
+            });
+            grow.addView(gb);
+            body.addView(grow, gap(4));
+        }
 
         body.addView(label(getString(R.string.perms_smart_reviewer)), gap(18));
         // a reviewer that isn't signed in is greyed out

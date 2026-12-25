@@ -1774,6 +1774,21 @@
     <!-- Explains the three modes, one per line. Trust, Hard and Smart are the mode names above; Send, Pay, Delete are example button labels. -->
     <string name="perms_modes_intro">Trust: the agent works on its own here, with no approval popups.\nHard: your button rules decide. Send, Pay, Delete… need your OK on a card.\nSmart: the rules, then a separate reviewer AI checks every other tap against your request.\nThe agent can never tap Buddy\'s own bubble, cards or settings.</string>
     <!-- Section title: which AI reviews the taps in apps set to Smart. -->
+    <!-- Command groups (see CommandPermissions): another house seat is granted one group at a time. -->
+    <string name="perm_groups_title">Command groups</string>
+    <string name="perm_groups_intro">Grant another house seat (Buddy Chat, Buddy Code, Muse, Ember) access to one command group at a time. Granting asks the system once; revoking takes the access away again.</string>
+    <string name="perm_group_adb">ADB commands (wired and wireless)</string>
+    <string name="perm_group_adb_desc">Let another house seat use the ADB door: wired and wireless debugging state and the background helper.</string>
+    <string name="perm_group_buddy_chat">Buddy Chat commands</string>
+    <string name="perm_group_buddy_chat_desc">Let another house seat use the Buddy Chat command door.</string>
+    <string name="perm_group_buddy_code">Buddy Code commands</string>
+    <string name="perm_group_buddy_code_desc">Let another house seat use the Buddy Code command door.</string>
+    <string name="perm_group_muse">Muse commands</string>
+    <string name="perm_group_muse_desc">Let another house seat use the Muse command door.</string>
+    <string name="perm_grant">Grant</string>
+    <string name="perm_revoke">Revoke</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_not_granted">Not granted</string>
     <string name="perms_smart_reviewer">Smart reviewer</string>
     <!-- Reviewer choice in a segmented control, next to “Claude Code” and “Codex”: the same agent as the chat. Keep it short. -->
     <string name="perms_reviewer_same">Same as chat</string>
