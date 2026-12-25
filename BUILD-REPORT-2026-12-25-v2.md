@@ -56,6 +56,12 @@ Cannot (named, not faked):
 
 Carried over from the previous digest build (unchanged): Superuser broker invocation (signer mismatch), house-key signing of the main package continuity, MCP 29 vs 24, Muse Code reviewer path, App Manager / archive execution.
 
+## CB-035 (every-compile fix list) and CB-037 (CB-033 study report)
+
+CB-035 (appended to CB-LOG.md): aapt2/zipalign missing from AGP's expected toolchain (workaround: `-Pandroid.aapt2FromMavenOverride=/usr/bin/aapt2`; zipalign at /usr/bin/zipalign); cpio/gcab absent (not needed by this build); Gradle 9.8 + Java 17 present; version from BuildInfo.java (source/config seam); builder-identity signer text was wrong (fixed).
+
+CB-037 (appended to CB-LOG.md): Gemini API / Firebase AI Logic = possible (primary door, one adapter layer serving github/fdroid/play + MCP companion; credentials stay with the Captain's account); Gemini Nano via AICore/ML Kit GenAI = possible, optional/local (device allowlists, battery/thermal quotas); embedding in the consumer Gemini app / privileged AICore binding / guaranteed Nano availability / uniform stdio MCP = not possible.
+
 ## Verification performed
 
 - badging shows versionCode 500; signer cert SHA-256 c015e1612…; zipalign PASS; apksigner PASS; builder-identity asset inside the APK names c015e1612… and contains no ed4e81dd occurrence.
