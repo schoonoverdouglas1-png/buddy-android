@@ -70,5 +70,5 @@ CB-037 (appended to CB-LOG.md): Gemini API / Firebase AI Logic = possible (prima
 
 - uname -m readback from a 64-bit Alpine: obtained from a downloaded 64-bit Alpine minirootfs (`alpine-minirootfs-3.22.0-aarch64.tar.gz` from dl-cdn.alpinelinux.org), extracted, chroot: `/bin/uname -m` → `aarch64`; `/bin/busybox uname -a` → aarch64; `/etc/alpine-release` → `3.22.0`. (The v2 'Cannot' line is superseded; old text kept.)
 - Signer readback (installed fork), added: the installed sibling `ai.muse.douglas.emberpurplerat.sbs` (versionCode 499 / `0.2-alpha`) is signed with signer SHA-256 `ED4E81DD939C64B0AF6916523CECBF61725C69755328768D148E48E88C32FA68` (the house release key `ed4e81dd…`), per AUTOMAP/BUILD-REPORT evidence; that key is not on this device, so the in-place update of that sibling package cannot be signed from this seat — named, not faked.
-- Push: branch `house-full-build-2026-12-25` pushed (head `0b5b4a47d5026566bac0ff90869c47daa27a78ba`).
+- Push: branch `house-full-build-2026-12-25` pushed (head `0b5b4a47d5026566bac0ff90869c47daa27a78ba` — the CB-038 closeout commit).
 - APK landing: attached to GitHub release `v0.2-alpha-house2` (name 'Ember Purple Rat — house fork builds 0.2-alpha (house2)'), asset `EmberPurpleRat-0.2-alpha-github-ember-2026-12-25.apk` (sha256 `a743437a…`), tag target commit `39d1fdc954cadf43572776dde68bd966f9984daf`.
